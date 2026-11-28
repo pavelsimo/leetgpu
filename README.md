@@ -2,7 +2,7 @@
 
 My CUDA solutions to the [LeetGPU](https://leetgpu.com) challenges.
 
-Most problems were solved during my [100 days of CUDA](https://github.com/pavelsimo/100-days-of-cuda) challenge, where you can find my notes behind each solution.
+Most problems were solved during my [100 days of CUDA](https://github.com/pavelsimo/100-days-of-cuda) challenge, where you can find the notes behind each solution.
 
 ## Progress
 
