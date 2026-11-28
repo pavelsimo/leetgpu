@@ -1,9 +1,4 @@
 #include <cuda_runtime.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#define INPUT_SIZE 10
-#define KERNEL_SIZE 3
 
 __global__ void convolution_1d_kernel(const float* input, const float* kernel, float* output,
                                       int input_size, int kernel_size) {
@@ -29,59 +24,4 @@ extern "C" void solve(const float* input, const float* kernel, float* output, in
     convolution_1d_kernel<<<blocksPerGrid, threadsPerBlock>>>(input, kernel, output, input_size,
                                                               kernel_size);
     cudaDeviceSynchronize();
-}
-
-static void print_array(const char *title, const float *a, int n)
-{
-    printf("%s (%d):\n", title, n);
-    for (int i = 0; i < n; i++) {
-        printf("%6.1f ", a[i]);
-    }
-    printf("\n\n");
-}
-
-int main(void)
-{
-    float *h_input, *h_kernel, *h_output;
-    float *d_input, *d_kernel, *d_output;
-    int output_size = INPUT_SIZE - KERNEL_SIZE + 1;
-    int sz_input = INPUT_SIZE * sizeof(float);
-    int sz_kernel = KERNEL_SIZE * sizeof(float);
-    int sz_output = output_size * sizeof(float);
-
-    h_input = (float *)malloc(sz_input);
-    h_kernel = (float *)malloc(sz_kernel);
-    h_output = (float *)malloc(sz_output);
-
-    cudaMalloc((void **)&d_input, sz_input);
-    cudaMalloc((void **)&d_kernel, sz_kernel);
-    cudaMalloc((void **)&d_output, sz_output);
-
-    for (int i = 0; i < INPUT_SIZE; i++) {
-        h_input[i] = (float)i;
-    }
-    for (int i = 0; i < KERNEL_SIZE; i++) {
-        h_kernel[i] = 1.0f / KERNEL_SIZE;
-    }
-
-    cudaMemcpy(d_input, h_input, sz_input, cudaMemcpyHostToDevice);
-    cudaMemcpy(d_kernel, h_kernel, sz_kernel, cudaMemcpyHostToDevice);
-
-    print_array("Input", h_input, INPUT_SIZE);
-    print_array("Kernel", h_kernel, KERNEL_SIZE);
-
-    solve(d_input, d_kernel, d_output, INPUT_SIZE, KERNEL_SIZE);
-
-    cudaMemcpy(h_output, d_output, sz_output, cudaMemcpyDeviceToHost);
-
-    print_array("Output", h_output, output_size);
-
-    cudaFree(d_input);
-    cudaFree(d_kernel);
-    cudaFree(d_output);
-    free(h_input);
-    free(h_kernel);
-    free(h_output);
-
-    return 0;
 }

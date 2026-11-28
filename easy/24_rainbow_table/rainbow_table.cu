@@ -1,9 +1,4 @@
 #include <cuda_runtime.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#define N_DIM 8
-#define ROUNDS 3
 
 __device__ unsigned int fnv1a_hash(unsigned int input) {
     const unsigned int FNV_PRIME = 16777619;
@@ -37,42 +32,4 @@ extern "C" void solve(const int* input, unsigned int* output, int N, int R) {
 
     fnv1a_hash_kernel<<<blocksPerGrid, threadsPerBlock>>>(input, output, N, R);
     cudaDeviceSynchronize();
-}
-
-int main(void)
-{
-    int *h_input;
-    unsigned int *h_output;
-    int *d_input;
-    unsigned int *d_output;
-    int sz_in = N_DIM * sizeof(int);
-    int sz_out = N_DIM * sizeof(unsigned int);
-
-    h_input = (int *)malloc(sz_in);
-    h_output = (unsigned int *)malloc(sz_out);
-
-    cudaMalloc((void **)&d_input, sz_in);
-    cudaMalloc((void **)&d_output, sz_out);
-
-    for (int i = 0; i < N_DIM; i++) {
-        h_input[i] = i;
-    }
-
-    cudaMemcpy(d_input, h_input, sz_in, cudaMemcpyHostToDevice);
-
-    solve(d_input, d_output, N_DIM, ROUNDS);
-
-    cudaMemcpy(h_output, d_output, sz_out, cudaMemcpyDeviceToHost);
-
-    printf("FNV-1a hash, %d rounds:\n", ROUNDS);
-    for (int i = 0; i < N_DIM; i++) {
-        printf("%4d -> %10u\n", h_input[i], h_output[i]);
-    }
-
-    cudaFree(d_input);
-    cudaFree(d_output);
-    free(h_input);
-    free(h_output);
-
-    return 0;
 }
