@@ -1,6 +1,6 @@
 # LeetGPU Solutions
 
-My CUDA solutions to the [LeetGPU](https://leetgpu.com) challenges. The folders follow the same layout as the official challenge set, [AlphaGPU/leetgpu-challenges](https://github.com/AlphaGPU/leetgpu-challenges): `<difficulty>/<id>_<name>/`.
+My CUDA solutions to the [LeetGPU](https://leetgpu.com) challenges.
 
 Most problems were solved during my [100 days of CUDA](https://github.com/pavelsimo/100-days-of-cuda) challenge, where you can find my notes behind each solution.
 
