@@ -2,7 +2,7 @@
 
 My CUDA solutions to the [LeetGPU](https://leetgpu.com) challenges. The folders follow the same layout as the official challenge set, [AlphaGPU/leetgpu-challenges](https://github.com/AlphaGPU/leetgpu-challenges): `<difficulty>/<id>_<name>/`.
 
-Most problems were solved during my [100 days of CUDA](https://github.com/pavelsimo/100-days-of-cuda) challenge, where you can find the notes and write-ups behind each solution. When i came back to a problem with a faster or different approach, the new version lives in the same folder with a `_2`, `_3`, ... suffix, in the order i wrote them.
+Most problems were solved during my [100 days of CUDA](https://github.com/pavelsimo/100-days-of-cuda) challenge, where you can find my notes behind each solution.
 
 ## Progress
 
